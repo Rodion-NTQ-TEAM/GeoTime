@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Точное время по геолокации</title>
+    <!-- Подключаем CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Шрифт (опционально) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🕐 Точное время</h1>
+            <button id="themeToggle" aria-label="Переключить тему">🌙</button>
+        </header>
+
+        <main>
+            <div class="search-box">
+                <input type="text" id="locationInput" placeholder="Введите город (например, Moscow)" />
+                <button id="searchBtn">Найти</button>
+                <button id="geoBtn" title="Определить по GPS">📡</button>
+            </div>
+
+            <div id="result" class="result-card hidden">
+                <div class="location-name">
+                    <span id="locationName">—</span>
+                    <span class="timezone" id="timezone">—</span>
+                </div>
+                <div class="time-display">
+                    <span id="currentTime">--:--:--</span>
+                    <span class="offset" id="utcOffset">UTC±00:00</span>
+                </div>
+                <div class="source-info">
+                    <button id="refreshBtn" class="refresh-btn">⟳</button>
+                </div>
+            </div>
+
+            <div id="loader" class="loader hidden">
+                <div class="spinner"></div>
+                <p>Запрос точного времени...</p>
+            </div>
+
+            <div id="error" class="error hidden"></div>
+        </main>
+
+        <footer>
+            <p>Данные получены из внешних эталонов времени</p>
+        </footer>
+    </div>
+
+    <!-- Подключаем JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>
